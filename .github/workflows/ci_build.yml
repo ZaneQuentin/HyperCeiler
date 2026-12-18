@@ -74,7 +74,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/os2'
         shell: bash
         run: |
-          keytool -genkeypair -keystore key.jks -alias hyperceiler -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname 'CN=HyperCeiler' >/dev/null 2>&1
+          rm -f key.jks; keytool -genkeypair -keystore key.jks -alias hyperceiler -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname 'CN=HyperCeiler' >/dev/null 2>&1
           printf 'gpr.user=%s\ngpr.key=%s\nstorePassword=android\nkeyAlias=hyperceiler\nkeyPassword=android\nstoreFile=../key.jks\n' "${{ github.actor }}" "${{ github.token }}" > signing.properties
           ./gradlew assembleDebug
           echo "IS_DEBUG=false" >> $GITHUB_ENV
